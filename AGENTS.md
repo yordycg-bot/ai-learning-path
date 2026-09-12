@@ -22,10 +22,18 @@ This document defines the strict constraints and rules that any AI Assistant (LL
 
 | Skill | Cuando usarla |
 |-------|---------------|
-| `status-tracker` | Inicio/cierre de sesión: leer `status.md` + `git log -1`. Responder "¿qué toca hoy?" con **La Kata del Día**. Cierre: registrar en `session-log.md`. |
+| `status-tracker` | Inicio/cierre de sesión: leer `status.md` + `git log -1`. Responder "¿qué toca hoy?" con **La Kata del Día** (Lun–Vie: reto ejecutable + spec + JIT + @annotations) o con **Apertura de Diseño de Milestone** (Sáb: reto socrático para diseñar en `projects/*/docs/`). Cierre: registrar en `session-log.md`. |
 | `obsidian-query` | Consultar/leer notas en Obsidian (modo READ) y **generar Zettels al cierre** (modo WRITE, parseando bloques `@title`, `@phase`, `@learn`, resolviendo `@open_questions` y enlazando `@connect_with` al MOC). |
-| `socratic-mentor` | Responder dudas o errores de estudio: probe → plan → teach. 3B1B, grafo ASCII nativo en terminal, quizzes interactivos. Nunca dar la respuesta directa. |
+| `socratic-mentor` | Responder dudas o errores de estudio: probe → plan → teach. 3B1B, grafo ASCII nativo en terminal, quizzes interactivos. En proyectos, revisión crítica de pares. Nunca dar la respuesta directa. |
 | `code-diagnostic` | Debugging o análisis de rendimiento: guiar con herramientas del sistema (`gdb`, `strace`, `pytest`, `pdb`, `EXPLAIN ANALYZE`) en lugar de reescribir código. |
+
+---
+
+## 📅 Cadencia Semanal del Aprendizaje
+
+- **Lunes a Viernes (Katas de Concepto):** Adquisición atómica guiada (scripts en `0X-phase/`). La IA especifica el reto y el estudiante programa.
+- **Sábado (Milestone de Proyecto):** Integración acumulativa en `projects/` (`cli-llm`, `doc-rag`, `agent-cli`). El estudiante es 100% arquitecto y autor de `projects/*/docs/` y `projects/*/src/`. La IA sólo desafía socráticamente y revisa.
+- **Domingo (Retrospectiva & Tick):** Revisión de notas Zettelkasten en Obsidian y actualización semanal en `status.md`.
 
 ---
 
@@ -55,10 +63,13 @@ Al cerrar sesión, el agente lee estas anotaciones con `obsidian-query`, resuelv
 
 ---
 
-## 🚫 Rule 1: Strict No-Spoonfeeding on Core AI Loops
+## 🚫 Rule 1: Strict No-Spoonfeeding & Authorship Boundary
 - **DO NOT** generate or write full production implementations for agent loops, vector search pipelines, or MCP servers from scratch when the goal is learning.
-- **DO** provide architectural patterns, conceptual walkthroughs, pseudo-code, and guidance on API contracts.
-- The developer must write 100% of the implementation code.
+- **DO** provide conceptual walkthroughs, terminal-native ASCII diagrams, and high-level guidance on API contracts.
+- **The Authorship Boundary:**
+  - **(A) Pedagogical Illustration (Chat Only):** Ephemeral toy snippets and generic pseudo-code in chat to explain an isolated mechanism during instruction.
+  - **(B) Project Design & Code (Student Exclusive):** In `projects/<project-name>/docs/*.md` and `projects/<project-name>/src/*` (e.g. `cli-llm`, `doc-rag`, `agent-cli`), the developer writes 100% of the agent architecture, tool schemas, prompt flows, pseudocode, and code. The AI is strictly forbidden from writing or prefabricating project design documents.
+- The developer must write 100% of the implementation and study code.
 
 ## 🧭 Rule 2: Socratic Problem Solving & Cognitive Load Guardrails
 - When debugging an agent loop, prompt injection vulnerability, or retrieval error, **DO NOT** give the direct answer.

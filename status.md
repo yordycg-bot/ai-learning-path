@@ -18,13 +18,23 @@
 - **Code-First & Inverted PBL:** La práctica arranca siempre desde el código o script experimental (`00-ai-literacy/`, `01-ai-assisted-dev/`, etc.). La teoría se consulta just-in-time cuando falla la implementación. Los conceptos de la semana desbloquean el proyecto integrador en `projects/` (ej. `cli-llm`, `rag-engine`).
 - **Ergonomía de Ejecución:** Usar `just run <script.py>` y `just test <script.py>`.
 - **Contrato Diario de Respuesta (Obligatorio para la IA):**
-  Al preguntar "¿qué toca hoy?", responder siempre con **La Kata del Día**:
+  Al preguntar "¿qué toca hoy?", el agente DEBE evaluar si corresponde a una **Kata de Concepto (Lunes a Viernes)** o a un **Milestone de Proyecto (Sábado / Días de Hito)**:
+
+  ### 🟢 Modo A: Kata Diaria de Concepto (Lunes a Viernes)
   1. **Árbol de Contexto + Milestone Bridge:** Cadena jerárquica + **Impacto en el Proyecto** (por qué dominar esto hoy desbloquea el hito del fin de semana en `projects/`).
   2. **La Kata del Día (Reto Principal):** Objetivo conciso en 1 oración + ruta exacta del script + comando `just run <script.py>`.
   3. **Especificación Técnica (Aceptación):** APIs/Librerías clave + flujo esperado + salida y exit code.
   4. **Recurso Just-in-Time (JIT):** Enlace puntual (se abre SOLO si el intento falla).
   5. **Plantilla de Comentarios `@annotations`:** Bloque estructurado para extraer notas a Obsidian.
   6. *(Opcional)* **Stretch Goal:** Caso de borde o experimento adicional.
+
+  ### 🟡 Modo B: Milestone de Integración de Proyecto (Sábado / Días de Hito en `projects/`)
+  **Invariante de Cero Cucharas en Diseño:** En días de proyecto (`cli-llm`, `doc-rag`, `agent-cli`), la IA tiene **ESTRICTAMENTE PROHIBIDO** prefabricar la arquitectura del agente, los schemas de herramientas, los prompt pipelines o el código.
+  1. **El Hito Objetivo:** Versión a alcanzar y ruta en `projects/<proyecto>/`.
+  2. **Transferencia Semanal:** Conceptos de Lun–Vie a integrar y pregunta de impacto sobre el sistema de IA.
+  3. **Fase 1 (Diseño por el Alumno):** Indicar al alumno que redacte en `projects/<p>/docs/` su propuesta (`Problema/Caso de Uso → Arquitectura y Componentes → Schemas de Herramientas/Prompts → Pseudocódigo Propio → Casos de Prueba`).
+  4. **Pausa para Peer Review Socrático:** La IA desafía el diseño con preguntas críticas (alucinaciones, bucles infinitos, explosión de tokens, seguridad/inyección) antes de que el alumno codifique en `src/`.
+  5. **Fase 2 (Implementación y Tag):** El alumno codifica en `src/`, prueba con `just run` o `pytest` y etiqueta la versión (`git tag -a vX.Y`).
 
 ---
 
