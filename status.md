@@ -15,36 +15,37 @@
 - Cada día preguntas "¿qué toca hoy?" → se responde con la fila de hoy de *Current Week* + sus recursos.
 - Al cierre de sesión: marcar `[ ]` → `[x]` en la fila del día y añadir entrada al *Session log*.
 - Al terminar la semana: las filas se archivan en el *Session log* y se abre la siguiente con su plan.
-- **Concept-first:** cada semana se abre con día(s) de concepto antes de cualquier práctica. Todo concepto nuevo se investiga y se le asigna recurso antes de tocar código (nada se da por hecho).
-- **Contrato diario de respuesta (obligatorio para la IA):** al pedir "¿qué toca hoy?", la respuesta **siempre** incluye: (1) archivos/directorios a crear con ruta exacta, (2) notas `.md` a crear con su nombre exacto, (3) recursos con **nombre + link**, y (4) zettels de Obsidian con nombre.
-- **Fuente de recursos:** los recursos de cada fase viven en su README (`00-ai-literacy/README.md`, `01-ai-assisted-dev/README.md`, `02-llm-fundamentals/README.md`, …). El índice transversal de recursos externos (ej. `claude-code-ultimate-guide`) es [`resources/ultimate-guide-map.md`](resources/ultimate-guide-map.md).
+- **Code-First & Inverted PBL:** La práctica arranca siempre desde el código o script experimental (`00-ai-literacy/`, `01-ai-assisted-dev/`, etc.). La teoría se consulta just-in-time cuando falla la implementación. Los conceptos de la semana desbloquean el proyecto integrador en `projects/` (ej. `cli-llm`, `rag-engine`).
+- **Ergonomía de Ejecución:** Usar `just run <script.py>` y `just test <script.py>`.
+- **Contrato Diario de Respuesta (Obligatorio para la IA):**
+  Al preguntar "¿qué toca hoy?", responder siempre con **La Kata del Día**:
+  1. **Árbol de Contexto + Milestone Bridge:** Cadena jerárquica + **Impacto en el Proyecto** (por qué dominar esto hoy desbloquea el hito del fin de semana en `projects/`).
+  2. **La Kata del Día (Reto Principal):** Objetivo conciso en 1 oración + ruta exacta del script + comando `just run <script.py>`.
+  3. **Especificación Técnica (Aceptación):** APIs/Librerías clave + flujo esperado + salida y exit code.
+  4. **Recurso Just-in-Time (JIT):** Enlace puntual (se abre SOLO si el intento falla).
+  5. **Plantilla de Comentarios `@annotations`:** Bloque estructurado para extraer notas a Obsidian.
+  6. *(Opcional)* **Stretch Goal:** Caso de borde o experimento adicional.
 
 ---
 
 ## Template — Semana tipo
 
-> Copiar/pegar y rellenar al abrir cada nueva semana de AI. Reemplazar `NN` por la fase y `Wk` por la semana.
-
-```
+```markdown
 ## Current Week — Fase NN, Sem Wk (fecha–fecha)
 
-> **Objetivo de semana:** <objetivo>. Proyecto <proyecto> → <semana/semana>, no esta semana. Recursos completos en [`NN-phase/README.md`](NN-phase/README.md).
+> **Objetivo de semana:** <objetivo>. Proyecto: `projects/<proyecto>/`. Recursos completos en [`NN-phase/README.md`](NN-phase/README.md).
 
-| Día | Tema | Recursos | Estado |
-|-----|------|----------|--------|
-| Lun | <tema> | <recurso · recurso> | [ ] |
-| Mar | <tema> | <recurso · recurso> | [ ] |
-| Mié | <tema> | <recurso · recurso> | [ ] |
-| Jue | <tema> | <recurso · recurso> | [ ] |
-| Vie | <tema> | <recurso · recurso> | [ ] |
-| Sáb | <buffer/refuerzo + práctica> | <recurso> | [ ] |
-| Dom | Zettels + tick semana + plan próxima | Zettels pendientes | [ ] |
+| Día | Tema | Archivo (intento code-first) | Recurso JIT | Zettel al cierre (IA) | Estado |
+|:---|:---|:---|:---|:---|:---:|
+| Lun | <tema> | `NN-phase/01-<script>.py` | [Recurso] | `AI - <tema>.md` | [ ] |
+| Mar | <tema> | `NN-phase/02-<script>.py` | [Recurso] | `AI - <tema>.md` | [ ] |
+| Mié | <tema> | `NN-phase/03-<script>.py` | [Recurso] | `AI - <tema>.md` | [ ] |
+| Jue | <tema> | `NN-phase/04-<script>.py` | [Recurso] | `AI - <tema>.md` | [ ] |
+| Vie | <tema> | `NN-phase/05-<script>.py` | [Recurso] | `AI - <tema>.md` | [ ] |
+| Sáb | **Milestone Proyecto** | `projects/<proyecto>/` | [Docs] | `AI - <proyecto>.md` | [ ] |
+| Dom | Cierre semanal + Tick | — | — | Revisión Zettels + abrir Wk+1 | [ ] |
 
 - **Blockers:** none
-
-## Zettels de la semana (Obsidian)
-
-- [ ] `AI - <zettel>.md`
 ```
 
 ---

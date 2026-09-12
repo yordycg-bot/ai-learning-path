@@ -29,6 +29,18 @@ It operates in **seasonal blocks** with my main infrastructure & backend path lo
 
 ---
 
+## Ergonomía de Ejecución (`Justfile`)
+
+```bash
+just status       # Despliega el panel operativo (status.md)
+just run <script> # Ejecuta script Python con uv o python3
+just test <script># Ejecuta y valida el código de salida ($?)
+just check <script># Comprobación de sintaxis estática
+just clean        # Limpia cachés __pycache__ y temporales
+```
+
+---
+
 ## Core Principles
 
 1. **Foundations First:** Never rely on "magic" frameworks before understanding the underlying loop, prompt structure, or protocol.
