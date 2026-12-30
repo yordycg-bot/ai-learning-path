@@ -24,13 +24,21 @@ status:
 due:
     @python3 scripts/learning.py due
 
-# Registra una evaluación: just close <concepto> <tipo> <resultado> <pistas> [nota]
-close concept kind result hints *note:
-    @python3 scripts/learning.py close --concept "{{concept}}" --kind "{{kind}}" --result "{{result}}" --hints "{{hints}}" --note "{{note}}"
+# Registra una evaluación: just close <concepto> <tipo> <resultado> <pistas> [nota] [confianza_previa] [artefacto] [transcript] [próximo_repaso]
+close concept kind result hints note="" conf_pre="" artifact="" transcript="" next_review="":
+    #!/usr/bin/env bash
+    set -euo pipefail
+    args=(--concept {{quote(concept)}} --kind {{quote(kind)}} --result {{quote(result)}} --hints {{quote(hints)}})
+    if [[ -n {{quote(note)}} ]]; then args+=(--note {{quote(note)}}); fi
+    if [[ -n {{quote(conf_pre)}} ]]; then args+=(--conf-pre {{quote(conf_pre)}}); fi
+    if [[ -n {{quote(artifact)}} ]]; then args+=(--artifact {{quote(artifact)}}); fi
+    if [[ -n {{quote(transcript)}} ]]; then args+=(--transcript {{quote(transcript)}}); fi
+    if [[ -n {{quote(next_review)}} ]]; then args+=(--next-review {{quote(next_review)}}); fi
+    python3 scripts/learning.py close "${args[@]}"
 
 # Registra el cierre de sesión en el ledger local
-session *note:
-    @python3 scripts/learning.py session --note "{{note}}"
+session note:
+    @python3 scripts/learning.py session --note {{quote(note)}}
 
 # Regenera las proyecciones Markdown unidireccionales (context.md, status.md, session-log.md)
 context:

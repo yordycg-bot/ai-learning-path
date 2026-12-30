@@ -43,7 +43,7 @@ proyecciones unidireccionales gitignored que se regeneran con `just context`.
 just setup         # Comprueba entorno, Python/SQLite y scripts
 just status        # Panel operativo desde el ledger local
 just due           # Revisiones vencidas
-just close <concepto> <tipo> <resultado> <pistas> [nota]
+just close <concepto> <tipo> <resultado> <pistas> [nota] [confianza_previa] [artefacto] [transcript] [próximo_repaso]
 just session "<cierre>"  # Registra cierre de sesión en el ledger local
 just context       # Regenera context.md, status.md y session-log.md
 just ledger-check  # Valida currículo, ledger, proyecciones y estado fuera de Git
@@ -55,6 +55,29 @@ just clean         # Limpia cachés __pycache__ y temporales
 ```
 
 ---
+
+## Estado previo y recuperación (v0.2)
+
+`status.md` y `session-log.md` se retiraron de Git al adoptar el modelo de
+estado local v0.2; su contenido histórico (checkboxes, notas y Session Log)
+sigue disponible en el historial de Git. No se inventó contenido curricular:
+el alumno decide qué migrar.
+
+```bash
+git log --oneline --diff-filter=D -- status.md session-log.md
+git show <commit>^:status.md
+git show <commit>^:session-log.md
+```
+
+Para migrar elementos abiertos:
+
+1. Pasar las metas de estudio abiertas a [`docs/tasks.md`](./docs/tasks.md)
+   (`planning/v1`, sin `[x]`).
+2. Declarar los conceptos que se vayan a trabajar en
+   [`curriculum.yaml`](./curriculum.yaml) (`concepts: []` es solo esqueleto y
+   `just close` lo rechaza hasta definir el primero).
+3. Registrar evidencia/cierre nuevos con `just close` y `just session` en el
+   ledger local; las proyecciones se regeneran con `just context`.
 
 ## Core Principles
 

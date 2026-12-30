@@ -81,14 +81,17 @@ entorno o herramientas sí se responden directo.
 
 La evidencia se registra por concepto y tipo (`recall | explain | apply | create`,
 `resultado: pass | partial | fail`, pistas `0..5`, confianza previa `1..5`,
-artefacto y próximo repaso) con `just close`; el cierre de sesión con
+artefacto, transcript y próximo repaso) con `just close`; el cierre de sesión con
 `just session`. El estado se deriva de la evidencia: nadie lo edita a mano.
+El concepto debe existir en `curriculum.yaml` (un currículo con `concepts: []`
+es solo esqueleto de arranque: `just ledger-check` pasa, pero `just close` lo
+rechaza con mensaje explícito).
 
 ```bash
 just setup        # comprueba entorno, Python/SQLite y scripts
 just status       # panel operativo desde el ledger local
 just due          # revisiones vencidas
-just close <concepto> <tipo> <resultado> <pistas> [nota]
+just close <concepto> <tipo> <resultado> <pistas> [nota] [confianza_previa] [artefacto] [transcript] [próximo_repaso]
 just session "<cierre>"  # registra cierre de sesión en el ledger local
 just context      # regenera context.md, status.md y session-log.md (unidireccional)
 just ledger-check # valida currículo, ledger, proyecciones y estado fuera de Git

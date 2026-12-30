@@ -143,9 +143,17 @@ def parse_day(value: str | None) -> date | None:
         return None
 
 
+def today_utc() -> date:
+    return datetime.now(timezone.utc).date()
+
+
 def connect() -> sqlite3.Connection:
     directory = state_dir()
     directory.mkdir(parents=True, exist_ok=True, mode=0o700)
+    try:
+        directory.chmod(0o700)
+    except OSError:
+        pass
     db = db_path()
     created = not db.exists()
     conn = sqlite3.connect(db)
@@ -232,7 +240,7 @@ def write_projections(conn: sqlite3.Connection, data: dict) -> tuple[int, int, i
     sessions = fetch_sessions(conn)
     concepts = data.get("concepts") or []
     latest_rows = latest(rows)
-    today = date.today()
+    today = today_utc()
 
     due: list[tuple[date, str, str]] = []
     for (concept, kind), row in latest_rows.items():
@@ -365,7 +373,12 @@ def cmd_close(args: argparse.Namespace) -> int:
         for concept in data.get("concepts") or []
         if isinstance(concept, dict) and concept.get("id")
     }
-    if concepts and args.concept not in concepts:
+    if not concepts:
+        raise SystemExit(
+            "curriculum.yaml sin conceptos: define al menos un concepto antes "
+            "de registrar evidencia."
+        )
+    if args.concept not in concepts:
         raise SystemExit(
             f"Concepto desconocido: {args.concept}. Añádelo a curriculum.yaml."
         )
@@ -447,7 +460,7 @@ def cmd_due(_args: argparse.Namespace) -> int:
         rows = latest(fetch_evidence(conn))
     finally:
         conn.close()
-    today = date.today()
+    today = today_utc()
     due = []
     for (concept, kind), row in rows.items():
         day = parse_day(row.get("next_review"))
@@ -491,7 +504,7 @@ def cmd_status(_args: argparse.Namespace) -> int:
         if concept.get("id") in with_evidence
         and concept.get("id") not in mastered_ids
     ]
-    today = date.today()
+    today = today_utc()
     due_count = sum(
         1
         for row in latest_rows.values()
@@ -644,7 +657,7 @@ def validate_ledger(conn: sqlite3.Connection, data: dict) -> list[str]:
             not isinstance(conf, int) or not 1 <= conf <= 5
         ):
             errors.append(f"evidence {rid}: conf_pre inválido")
-        if concept_ids and row.get("concept") not in concept_ids:
+        if row.get("concept") not in concept_ids:
             errors.append(
                 f"evidence {rid}: concepto fuera de curriculum {row.get('concept')!r}"
             )
@@ -714,8 +727,7 @@ def validate_tracked_state() -> list[str]:
                 "*.db",
                 "*.db-wal",
                 "*.db-shm",
-                "*.sqlite",
-                "*.sqlite3",
+                "*.sqlite*",
             ],
             text=True,
             stderr=subprocess.DEVNULL,
