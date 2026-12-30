@@ -1,0 +1,7 @@
+# Currículo del repo. El alumno revisa y aprueba; el agente propone.
+version: 1
+domain: ai-engineering
+lane: track
+pack: programming
+goal: "Desarrollar criterio y práctica de ingeniería de IA (F0–F5) con evidencia."
+concepts: []

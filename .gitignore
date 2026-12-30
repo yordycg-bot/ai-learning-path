@@ -29,3 +29,16 @@ bin/
 *.swo
 .vscode/
 .idea/
+
+# Estado local de aprendizaje (fuera de Git; se respalda con `just backup`)
+context.md
+status.md
+session-log.md
+evidence/
+sessions/
+data/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite*

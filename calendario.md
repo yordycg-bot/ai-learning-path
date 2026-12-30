@@ -25,6 +25,6 @@
 ## Estado operativo
 
 - **Durante el semestre:** estado activo de estudio = [`learning-path/learning-c/status.md`](../learning-path/learning-c/status.md). Este archivo queda quieto hasta el sprint.
-- **Al iniciar vacaciones:** abrir [`status.md`](./status.md) (Current Week) con el plan de sprint.
+- **Al iniciar vacaciones:** registrar metas abiertas en [`docs/tasks.md`](./docs/tasks.md) y seguir el estado local con `just status` / `just due` / `just context` (proyecciones gitignored).
 - Detalle de contenido por fase: cada fase tiene su README de recursos (`00-ai-literacy/README.md`, `01-ai-assisted-dev/README.md`, `02-llm-fundamentals/README.md`, …).
 - Índice transversal de recursos externos (ej. `claude-code-ultimate-guide`): [`resources/ultimate-guide-map.md`](./resources/ultimate-guide-map.md).

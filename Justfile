@@ -1,14 +1,48 @@
 # Justfile — AI Engineering Learning Path
-# Automatización ergonómica para ejecución y pruebas de IA / Python.
+# Automatización ergonómica para ejecución, pruebas y ledger local v0.2.
 
 set shell := ["bash", "-uc"]
 
 default:
     @just --list
 
-# Muestra el panel operativo actual de status.md
+# Comprueba que el entorno de estudio, Python/SQLite y los scripts estén listos
+setup:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    command -v python3 >/dev/null || { echo "Falta python3"; exit 1; }
+    python3 -c 'import sqlite3' || { echo "Falta sqlite3 en Python"; exit 1; }
+    test -f scripts/learning.py || { echo "Falta scripts/learning.py"; exit 1; }
+    test -f scripts/backup.sh || { echo "Falta scripts/backup.sh"; exit 1; }
+    echo "✓ AI Learning Path listo. Estado local: $(python3 scripts/learning.py state-dir)"
+
+# Muestra el panel operativo desde el ledger local
 status:
-    @head -n 50 status.md
+    @python3 scripts/learning.py status
+
+# Muestra las revisiones vencidas del ledger local
+due:
+    @python3 scripts/learning.py due
+
+# Registra una evaluación: just close <concepto> <tipo> <resultado> <pistas> [nota]
+close concept kind result hints *note:
+    @python3 scripts/learning.py close --concept "{{concept}}" --kind "{{kind}}" --result "{{result}}" --hints "{{hints}}" --note "{{note}}"
+
+# Registra el cierre de sesión en el ledger local
+session *note:
+    @python3 scripts/learning.py session --note "{{note}}"
+
+# Regenera las proyecciones Markdown unidireccionales (context.md, status.md, session-log.md)
+context:
+    @python3 scripts/learning.py context
+
+# Valida currículo, ledger SQLite, proyecciones y frontera de estado fuera de Git
+ledger-check:
+    @python3 scripts/learning.py check
+
+# Sincroniza el estado local a nodo1 (local en nodo1; rsync por SSH en otros nodos)
+backup:
+    @bash scripts/backup.sh
 
 # Ejecuta un script de Python con uv o python3
 run FILE:

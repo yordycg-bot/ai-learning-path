@@ -26,17 +26,32 @@ It operates in **seasonal blocks** with my main infrastructure & backend path lo
 - [`05-production-arch/`](./05-production-arch/) - Model routing, fallbacks, cost/latency optimization, multi-agent systems, capstone.
 - [`projects/`](./projects/) - Integrated portfolio projects (CLI LLM, Doc RAG, Agent CLI, Capstone).
 - [`resources/`](./resources/) - Curated references, papers, videos, and Zettels.
+- [`curriculum.yaml`](./curriculum.yaml) - Conceptos y evidencia esperada (el alumno aprueba).
+- [`docs/tasks.md`](./docs/tasks.md) - Interfaz de metas abiertas (`planning/v1`).
+- [`scripts/`](./scripts/) - Ledger local SQLite WAL y respaldo a nodo1.
+
+El estado de sesión y la evidencia viven fuera de Git en
+`${XDG_DATA_HOME:-$HOME/.local/share}/learning/ai-learning-path/ledger.db`.
+Las vistas Markdown `context.md`, `status.md` y `session-log.md` son
+proyecciones unidireccionales gitignored que se regeneran con `just context`.
 
 ---
 
 ## Ergonomía de Ejecución (`Justfile`)
 
 ```bash
-just status       # Despliega el panel operativo (status.md)
-just run <script> # Ejecuta script Python con uv o python3
-just test <script># Ejecuta y valida el código de salida ($?)
+just setup         # Comprueba entorno, Python/SQLite y scripts
+just status        # Panel operativo desde el ledger local
+just due           # Revisiones vencidas
+just close <concepto> <tipo> <resultado> <pistas> [nota]
+just session "<cierre>"  # Registra cierre de sesión en el ledger local
+just context       # Regenera context.md, status.md y session-log.md
+just ledger-check  # Valida currículo, ledger, proyecciones y estado fuera de Git
+just backup        # Respalda el estado local a nodo1
+just run <script>  # Ejecuta script Python con uv o python3
+just test <script> # Ejecuta y valida el código de salida ($?)
 just check <script># Comprobación de sintaxis estática
-just clean        # Limpia cachés __pycache__ y temporales
+just clean         # Limpia cachés __pycache__ y temporales
 ```
 
 ---
@@ -44,6 +59,6 @@ just clean        # Limpia cachés __pycache__ y temporales
 ## Core Principles
 
 1. **Foundations First:** Never rely on "magic" frameworks before understanding the underlying loop, prompt structure, or protocol.
-2. **Seasonal Synchronization:** Progress in this repository is synchronized operationally with your systems learning path via `status.md` — LP during the semester, AI sprint during vacations.
+2. **Seasonal Synchronization:** Progress in this repository is synchronized operationally with your systems learning path via the local ledger/projections (gitignored) and `docs/tasks.md` — LP during the semester, AI sprint during vacations.
 3. **Evaluation & Verification:** Every agentic system or RAG pipeline must be tested and evaluated quantitatively, never assumed to work.
 4. **Security by Default:** Least privilege, sandboxing, and approval loops from the moment tools gain execution capabilities.
